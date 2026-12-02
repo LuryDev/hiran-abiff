@@ -26,12 +26,12 @@ const CONFIG = {
   pedidoDireto: {
     ativo: true,
     percentual: null, // CONFIRMAR com o dono. Ex.: 15 → mostra "até 15% mais barato que no app"
-    titulo: 'Pedindo direto, o preço é do balcão',
-    texto: 'Sem taxa de aplicativo no meio: você fala direto com a cozinha da sua unidade e paga menos que nos apps de entrega.'
+    titulo: 'Mais barato que no aplicativo',
+    texto: 'Pelo WhatsApp da unidade você paga o preço do nosso cardápio, sem o acréscimo dos aplicativos de entrega. Quem preferir app ainda encontra a Flórida no iFood, e o Canto do Forte tem sistema de pedidos próprio.'
   },
 
   // Aviso de horário de pico
-  pico: { aPartirDas: 21, texto: 'Depois das 21h a cozinha fica cheia. Pedindo antes, sua pizza chega mais rápido.' },
+  pico: { aPartirDas: 21, texto: 'A partir das 21h é o horário com mais pedidos e a entrega demora mais. Se puder, peça antes.' },
 
   unidades: {
     florida: {
@@ -49,7 +49,7 @@ const CONFIG = {
       ifood: 'https://linktr.ee/Hiranabiff', // trocar pelo link direto da loja no iFood
       sistemaPedidos: '',
       nova: false,
-      textoSeo: 'Pizza delivery na Flórida e bairros vizinhos de Praia Grande, com esfihas abertas e fechadas saindo do forno.'
+      textoSeo: 'Pizza delivery na Flórida e nos bairros vizinhos de Praia Grande.'
     },
     forte: {
       id: 'forte',
@@ -65,7 +65,7 @@ const CONFIG = {
       ifood: '',
       sistemaPedidos: 'https://pizzariahiranabiff.saipos.com/home',
       nova: true,
-      textoSeo: 'A pizzaria do Canto do Forte para entrega e retirada: pizzas, esfihas e bebidas perto da praia.'
+      textoSeo: 'Pizzaria e esfiharia do Canto do Forte, para entrega e retirada.'
     }
   },
 
@@ -184,7 +184,7 @@ const CONFIG = {
     const badge = $('#hero-badge');
     if (badge && U.florida && U.florida.nota) {
       badge.hidden = false;
-      $('[data-badge-nota]', badge).textContent = String(U.florida.nota.valor).replace('.', ',');
+      badge.innerHTML = estrelas(U.florida.nota.valor) + ' <strong>' + String(U.florida.nota.valor).replace('.', ',') + '</strong> no Google, ' + U.florida.nota.total + ' avaliações (unidade Flórida)';
     }
     // categorias no rodapé
     const rc = $('#rodape-categorias');
@@ -202,7 +202,7 @@ const CONFIG = {
     if (!el) return;
     if (!CONFIG.pedidoDireto.ativo) { el.hidden = true; return; }
     $('#direto-titulo').textContent = CONFIG.pedidoDireto.percentual
-      ? `Pedindo direto, até ${CONFIG.pedidoDireto.percentual}% mais barato que no app`
+      ? `Até ${CONFIG.pedidoDireto.percentual}% mais barato que no aplicativo`
       : CONFIG.pedidoDireto.titulo;
     $('#direto-texto').textContent = CONFIG.pedidoDireto.texto;
   }
@@ -339,7 +339,7 @@ const CONFIG = {
 
   function linhasCarrinho() {
     const ks = Object.keys(cart);
-    if (!ks.length) return '<p class="cart-vazio">Seu pedido está vazio. Toque em “Adicionar” no cardápio.</p>';
+    if (!ks.length) return '<p class="cart-vazio">Nenhum item ainda. Use os botões do cardápio para adicionar.</p>';
     return `<ul class="cart-lista">${ks.map(k => `
       <li>
         <span class="cl-nome">${esc(itens[k].nome)}<small>${brl(itens[k].preco)} cada</small></span>
@@ -598,9 +598,11 @@ const CONFIG = {
   if ('IntersectionObserver' in window) {
     const spy = new IntersectionObserver(es => es.forEach(en => {
       if (!en.isIntersecting) return;
-      navLinks.forEach(a => { if (a.getAttribute('href') === '#' + en.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      navLinks.forEach(a => { if (a.getAttribute('href') === '#' + (en.target.classList.contains('hero') ? 'inicio' : en.target.id)) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     }), { rootMargin: '-45% 0px -50% 0px' });
-    ['inicio', 'cardapio', 'como-pedir', 'galeria', 'unidades', 'avaliacoes'].forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
+    const hero = $('.hero'); if (hero) { hero.id = hero.id || 'topo'; }
+    ['cardapio', 'como-pedir', 'galeria', 'unidades', 'avaliacoes'].forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
+    if (hero) spy.observe(hero);
   }
 
   // ---------- início ----------

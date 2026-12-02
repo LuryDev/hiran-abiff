@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
   <link rel="preload" as="image" href="img/pizza-prato.webp" imagesrcset="img/pizza-prato-sm.webp 560w, img/pizza-prato.webp 900w" imagesizes="(min-width: 1024px) 560px, 86vw" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=5">
   <script>document.documentElement.classList.add("js-on")</script>
   <!-- JSON-LD (Restaurant por unidade) é gerado em js/app.js a partir do objeto CONFIG -->
 </head>
@@ -70,30 +70,20 @@
     <section class="hero" aria-labelledby="hero-titulo">
       <div class="wrap hero-grid">
         <div class="hero-texto">
-          <p class="eyebrow">Pizzaria e esfiharia <span aria-hidden="true">|</span> Praia Grande</p>
           <p class="selo" id="selo" hidden></p>
-          <h1 id="hero-titulo">Pizza e esfiha <em>direto da cozinha</em></h1>
-          <p class="hero-sub">Duas unidades, Flórida e Canto do Forte, só para entrega e retirada. Você monta o pedido aqui e ele chega completo no WhatsApp da unidade mais perto.</p>
+          <h1 id="hero-titulo">Pizzaria e esfiharia em Praia Grande</h1>
+          <p class="hero-sub">Unidades no Flórida e no Canto do Forte, só para entrega e retirada. Escolha a sua, monte o pedido no cardápio e ele vai pronto para o WhatsApp da cozinha.</p>
           <div class="hero-btns">
-            <a class="btn btn-primario" href="#cardapio"><svg class="ic" aria-hidden="true"><use href="#ic-lista"/></svg>Ver cardápio</a>
-            <a class="btn btn-linha" href="#inicio" data-wa target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-chat"/></svg>Pedir no WhatsApp</a>
+            <a class="btn btn-primario" href="#cardapio">Ver o cardápio</a>
+            <a class="btn btn-linha" href="#inicio" data-wa target="_blank" rel="noopener">Pedir no WhatsApp</a>
           </div>
-          <ul class="hero-feats">
-            <li><span class="ic-circ"><svg class="ic" aria-hidden="true"><use href="#ic-moto"/></svg></span>Entrega e<br>retirada</li>
-            <li><span class="ic-circ"><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg></span>Duas unidades<br>em Praia Grande</li>
-            <li><span class="ic-circ"><svg class="ic" aria-hidden="true"><use href="#ic-chat"/></svg></span>Pedido direto,<br>sem aplicativo</li>
-          </ul>
+          <p class="hero-nota" id="hero-badge" hidden></p>
         </div>
         <!-- FOTO ILUSTRATIVA (banco gratuito). Trocar por foto real da Hiran Abiff: img/pizza-prato.webp -->
         <div class="hero-visual">
           <div class="hero-prato">
             <img src="img/pizza-prato.webp" srcset="img/pizza-prato-sm.webp 560w, img/pizza-prato.webp 900w" sizes="(min-width: 1024px) 560px, 86vw" alt="Pizza de mussarela e manjericão servida no prato, vista de cima" width="900" height="900" fetchpriority="high" decoding="async">
           </div>
-          <p class="hero-badge" id="hero-badge" hidden>
-            <svg class="ic fatia-gira" aria-hidden="true"><use href="#ic-fatia"/></svg>
-            <strong data-badge-nota>4,1</strong>
-            <span>nota no Google<br>(unidade Flórida)</span>
-          </p>
         </div>
       </div>
 
@@ -110,29 +100,21 @@
       <div class="wrap direto-grid">
         <!-- FOTO ILUSTRATIVA: trocar por foto real (img/forno-chef.webp) -->
         <div class="direto-foto" data-reveal>
-          <img src="img/forno-chef.webp" srcset="img/forno-chef-sm.webp 640w, img/forno-chef.webp 1000w" sizes="(min-width: 1024px) 460px, 100vw" alt="Pizza entrando no forno a lenha com a pá" loading="lazy" decoding="async" width="1000" height="667">
-          <p class="direto-selo"><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg><strong>2</strong><span>unidades em<br>Praia Grande</span></p>
+          <img src="img/forno-chef.webp" srcset="img/forno-chef-sm.webp 640w, img/forno-chef.webp 1000w" sizes="(min-width: 1024px) 560px, 100vw" alt="Pizza entrando no forno a lenha com a pá" loading="lazy" decoding="async" width="1000" height="667">
         </div>
         <div class="direto-texto" data-reveal>
-          <p class="eyebrow">Peça direto</p>
-          <h2 id="direto-titulo">Pedindo direto, o preço é do balcão</h2>
+          <h2 id="direto-titulo">Mais barato que no aplicativo</h2>
           <p id="direto-texto"></p>
-          <a class="btn btn-escuro" href="#inicio" data-wa target="_blank" rel="noopener">Pedir direto no WhatsApp<svg class="ic" aria-hidden="true"><use href="#ic-seta"/></svg></a>
+          <a class="btn btn-escuro" href="#inicio" data-wa target="_blank" rel="noopener">Pedir direto no WhatsApp</a>
         </div>
-        <ul class="direto-feats" data-reveal>
-          <li><span class="ic-circ"><svg class="ic" aria-hidden="true"><use href="#ic-tag"/></svg></span><span>Sem taxa de<br>aplicativo</span></li>
-          <li><span class="ic-circ"><svg class="ic" aria-hidden="true"><use href="#ic-chat"/></svg></span><span>Fala direto<br>com a cozinha</span></li>
-          <li><span class="ic-circ"><svg class="ic" aria-hidden="true"><use href="#ic-cartao"/></svg></span><span>Pix, cartão<br>ou dinheiro</span></li>
-        </ul>
       </div>
     </section>
 
     <!-- ============ CARDÁPIO ============ -->
     <section class="cardapio" id="cardapio" aria-labelledby="cardapio-titulo">
       <div class="wrap">
-        <div class="cab-centro" data-reveal>
-          <p class="eyebrow">Cardápio</p>
-          <h2 id="cardapio-titulo"><span class="orn" aria-hidden="true"></span>Monte seu pedido<span class="orn" aria-hidden="true"></span></h2>
+        <div class="cab-linha" data-reveal>
+          <h2 id="cardapio-titulo">Cardápio</h2>
           <p class="cab-sub" id="tempo-unidade">Escolha a unidade para ver o tempo de entrega</p>
         </div>
         <p class="pico" data-pico role="note"></p>
@@ -158,43 +140,24 @@
     <!-- ============ COMO PEDIR ============ -->
     <section class="como" id="como-pedir" aria-labelledby="como-titulo">
       <div class="wrap como-grid">
-        <!-- FOTO ILUSTRATIVA: trocar por foto real (img/molho.webp) -->
-        <div class="oferta" data-reveal>
-          <div class="oferta-texto">
-            <p class="eyebrow eyebrow-claro">Pedido pelo site</p>
-            <p class="oferta-tit">Seu pedido chega pronto no WhatsApp</p>
-            <p class="oferta-sub">Itens, endereço e pagamento numa mensagem só.</p>
-            <a class="btn btn-claro" href="#cardapio">Montar pedido<svg class="ic" aria-hidden="true"><use href="#ic-seta"/></svg></a>
-          </div>
-          <img src="img/molho.webp" srcset="img/molho-xs.webp 400w, img/molho-sm.webp 640w, img/molho.webp 900w" sizes="(min-width: 1024px) 340px, (min-width: 600px) 45vw, 100vw" alt="Queijo sendo espalhado sobre o molho de tomate na massa" loading="lazy" decoding="async" width="900" height="600">
+        <div class="como-cab" data-reveal>
+          <h2 id="como-titulo">Como pedir pelo site</h2>
+          <p>Pagamento na entrega ou na retirada: Pix, cartão ou dinheiro, com troco se precisar. A taxa de entrega é combinada no WhatsApp.</p>
         </div>
-        <div class="passos" data-reveal>
-          <h2 id="como-titulo">Como pedir</h2>
-          <ol class="linha-tempo">
-            <li>
-              <span class="ic-circ"><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg></span>
-              <div><h3>Escolha a unidade</h3><p>Flórida ou Canto do Forte. O site lembra da sua escolha.</p></div>
-            </li>
-            <li>
-              <span class="ic-circ"><svg class="ic" aria-hidden="true"><use href="#ic-lista"/></svg></span>
-              <div><h3>Monte o pedido</h3><p>Itens, quantidade, entrega ou retirada e forma de pagamento.</p></div>
-            </li>
-            <li>
-              <span class="ic-circ"><svg class="ic" aria-hidden="true"><use href="#ic-chat"/></svg></span>
-              <div><h3>Envie no WhatsApp</h3><p>A mensagem sai completa para a cozinha. É só confirmar a taxa e o tempo.</p></div>
-            </li>
-          </ol>
-          <p class="pico" data-pico role="note"></p>
-        </div>
-      </div>
-
-      <div class="wrap">
-        <ul class="faixa-feats">
-          <li><svg class="ic" aria-hidden="true"><use href="#ic-moto"/></svg><span><strong>Entrega</strong><span data-tempo>Em 40 a 60 min</span></span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#ic-sacola"/></svg><span><strong>Retirada</strong>No balcão da unidade</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#ic-cartao"/></svg><span><strong>Pagamento</strong>Pix, cartão ou dinheiro</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#ic-chat"/></svg><span><strong>Atendimento</strong>Pelo WhatsApp</span></li>
-        </ul>
+        <ol class="linha-tempo" data-reveal>
+          <li>
+            <h3>Escolha a unidade</h3>
+            <p>Flórida ou Canto do Forte. O site guarda a escolha para a próxima vez.</p>
+          </li>
+          <li>
+            <h3>Monte o pedido</h3>
+            <p>Itens e quantidades, entrega ou retirada, endereço e forma de pagamento.</p>
+          </li>
+          <li>
+            <h3>Envie no WhatsApp</h3>
+            <p>A mensagem abre pronta no WhatsApp da unidade. A cozinha confirma a taxa e o tempo.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -203,11 +166,8 @@
     <section class="galeria" id="galeria" aria-labelledby="galeria-titulo">
       <div class="wrap">
         <div class="cab-linha" data-reveal>
-          <div>
-            <p class="eyebrow">Galeria</p>
-            <h2 id="galeria-titulo">Do forno direto para a sua casa</h2>
-          </div>
-          <a class="link-seta" href="#" data-ig target="_blank" rel="noopener">Seguir <span data-ig-handle>@hiranabiffpizzaria</span><svg class="ic" aria-hidden="true"><use href="#ic-seta"/></svg></a>
+          <h2 id="galeria-titulo">Galeria</h2>
+          <a class="link-seta" href="#" data-ig target="_blank" rel="noopener">Mais fotos no<span data-ig-handle>@hiranabiffpizzaria</span></a>
         </div>
         <div class="mosaico">
           <figure class="m1" data-reveal><img src="img/forno-lenha.webp" srcset="img/forno-lenha-sm.webp 640w, img/forno-lenha.webp 1600w" sizes="(min-width: 1024px) 45vw, (min-width: 600px) 50vw, 100vw" alt="Pizza com queijo derretido assando no forno a lenha" loading="lazy" decoding="async" width="1600" height="1067"></figure>
@@ -223,10 +183,9 @@
     <!-- ============ UNIDADES ============ -->
     <section class="unidades" id="unidades" aria-labelledby="unidades-titulo">
       <div class="wrap">
-        <div class="cab-centro" data-reveal>
-          <p class="eyebrow">Nossas unidades</p>
-          <h2 id="unidades-titulo"><span class="orn" aria-hidden="true"></span>Pizzaria em Praia Grande<span class="orn" aria-hidden="true"></span></h2>
-          <p class="cab-sub">Esfiharia e pizzaria só para entrega e retirada, sem salão.</p>
+        <div class="cab-linha" data-reveal>
+          <h2 id="unidades-titulo">Unidades</h2>
+          <p class="cab-sub">Nenhuma das duas tem salão: é entrega ou retirada no balcão.</p>
         </div>
         <div id="lista-unidades" class="lista-unidades"></div>
       </div>
@@ -236,10 +195,7 @@
     <section class="avaliacoes" id="avaliacoes" aria-labelledby="av-titulo">
       <div class="wrap">
         <div class="av-card" data-reveal>
-          <div>
-            <p class="eyebrow">Avaliações</p>
-            <h2 id="av-titulo">O que dizem no Google</h2>
-          </div>
+          <h2 id="av-titulo">Nota no Google</h2>
           <div id="avaliacao" class="av-box"></div>
         </div>
       </div>
@@ -271,8 +227,7 @@
         <div class="rod-unidades" id="rodape-unidades"></div>
         <div class="rod-col rod-insta">
           <h3>Instagram</h3>
-          <p>Novidades, promoções e as pizzas da semana.</p>
-          <a class="btn btn-primario" href="#" data-ig target="_blank" rel="noopener">Seguir <span data-ig-handle>@hiranabiffpizzaria</span></a>
+          <a href="#" data-ig target="_blank" rel="noopener"><span data-ig-handle>@hiranabiffpizzaria</span></a>
         </div>
       </div>
       <p class="rod-legal">© <span id="ano"></span> Hiran Abiff Pizzaria e Esfiharia · Praia Grande - SP · Fotos ilustrativas de banco de imagens (<a href="CREDITOS.md">créditos</a>)</p>
@@ -401,6 +356,6 @@
     </defs>
   </svg>
 
-  <script src="js/app.js?v=2" defer></script>
+  <script src="js/app.js?v=5" defer></script>
 </body>
 </html>
