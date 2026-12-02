@@ -6,11 +6,11 @@
   <title>Hiran Abiff Pizzaria e Esfiharia | Pizza e esfiha delivery em Praia Grande: Flórida e Canto do Forte</title>
   <meta name="description" content="Peça pizza e esfiha direto no WhatsApp da Hiran Abiff, em Praia Grande - SP. Duas unidades, Flórida e Canto do Forte, só entrega e retirada. Monte seu pedido no cardápio digital.">
   <link rel="canonical" href="https://hiran-abiff.vercel.app/">
-  <meta name="theme-color" content="#140e0a">
+  <meta name="theme-color" content="#2b0f0b">
   <meta property="og:type" content="restaurant.restaurant">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Hiran Abiff Pizzaria e Esfiharia">
-  <meta property="og:title" content="Hiran Abiff · Pizza e esfiha delivery em Praia Grande">
+  <meta property="og:title" content="Hiran Abiff, pizza e esfiha delivery em Praia Grande">
   <meta property="og:description" content="Unidades Flórida e Canto do Forte. Monte o pedido no site e envie direto pelo WhatsApp.">
   <meta property="og:url" content="https://hiran-abiff.vercel.app/">
   <meta property="og:image" content="https://hiran-abiff.vercel.app/img/og.jpg">
@@ -20,37 +20,22 @@
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%88%D8%B3%D9%87%D9%84%D8%A7%D9%8B&display=swap">
-  <link rel="preload" as="image" href="img/forno-lenha.webp" imagesrcset="img/forno-lenha-sm.webp 640w, img/forno-lenha.webp 1600w" imagesizes="(min-width: 1024px) 42vw, 92vw" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=12">
-  <script>document.documentElement.classList.add("js-on")</script>
+  <link rel="stylesheet" href="css/style.css?v=23">
   <!-- JSON-LD (Restaurant por unidade) é gerado em js/app.js a partir do objeto CONFIG -->
 </head>
 <body>
   <a class="skip" href="#cardapio">Pular para o cardápio</a>
-
-  <!-- ============ BARRA SUPERIOR ============ -->
-  <div class="topbar">
-    <div class="wrap topbar-in">
-      <p><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg> Flórida e Canto do Forte, Praia Grande - SP</p>
-      <p><svg class="ic" aria-hidden="true"><use href="#ic-moto"/></svg> Só entrega e retirada</p>
-      <p class="tb-fone"><svg class="ic" aria-hidden="true"><use href="#ic-fone"/></svg> <span data-topbar-fone>Pedidos pelo WhatsApp</span></p>
-      <a class="tb-ig" href="#" data-ig target="_blank" rel="noopener" aria-label="Instagram da Hiran Abiff"><svg class="ic" aria-hidden="true"><use href="#ic-ig"/></svg></a>
-    </div>
-  </div>
 
   <!-- ============ CABEÇALHO ============ -->
   <header class="hdr">
     <div class="wrap hdr-in">
       <a href="#inicio" class="marca" data-marca aria-label="Hiran Abiff, início"><!-- logo: ver CONFIG.marca.logo --></a>
       <nav class="hdr-nav" aria-label="Seções">
-        <a href="#inicio" aria-current="true">Início</a>
         <a href="#cardapio">Cardápio</a>
         <a href="#como-pedir">Como pedir</a>
-        <a href="#galeria">Galeria</a>
         <a href="#unidades">Unidades</a>
-        <a href="#avaliacoes">Avaliações</a>
       </nav>
       <div class="hdr-acoes">
         <button type="button" class="hdr-unidade" id="hdr-unidade" data-trocar-unidade>
@@ -61,66 +46,30 @@
           <svg class="ic" aria-hidden="true"><use href="#ic-sacola"/></svg>
           <span class="hdr-badge" data-cart-qtd data-bump>0</span>
         </button>
-        <a class="btn btn-primario hdr-cta" href="#cardapio">Fazer pedido</a>
       </div>
     </div>
   </header>
 
   <main id="inicio">
-    <!-- ============ HERO ============ -->
+    <!-- ============ TOPO: ESCOLHA DA UNIDADE EM TELA DIVIDIDA ============ -->
+    <!-- Fotos ilustrativas: definidas em CONFIG.unidades.*.foto (trocar pelas fotos reais de cada unidade) -->
     <section class="hero" aria-labelledby="hero-titulo">
-      <div class="wrap hero-grid">
-        <div class="hero-texto">
-          <p class="selo" id="selo" hidden></p>
-          <p class="ahlan" lang="ar" dir="rtl" title="Seja bem-vindo">أهلاً وسهلاً</p>
-          <h1 id="hero-titulo">Pizzaria e esfiharia em Praia Grande</h1>
-          <p class="hero-sub">Unidades no Flórida e no Canto do Forte, só para entrega e retirada. Escolha a sua, monte o pedido no cardápio e ele vai pronto para o WhatsApp da cozinha.</p>
-          <div class="hero-btns">
-            <a class="btn btn-primario" href="#cardapio">Ver o cardápio</a>
-            <a class="btn btn-linha" href="#inicio" data-wa target="_blank" rel="noopener">Pedir no WhatsApp</a>
-          </div>
-          <p class="hero-nota" id="hero-badge" hidden></p>
-        </div>
-        <!-- FOTO ILUSTRATIVA (banco gratuito). Trocar por foto real da Hiran Abiff: img/forno-lenha.webp -->
-        <div class="hero-visual">
-          <div class="arco arco-hero">
-            <img src="img/forno-lenha.webp" srcset="img/forno-lenha-sm.webp 640w, img/forno-lenha.webp 1600w" sizes="(min-width: 1024px) 42vw, 92vw" alt="Pizza com queijo derretido assando no forno a lenha" width="1600" height="1067" fetchpriority="high" decoding="async">
-          </div>
-        </div>
+      <div class="wrap hero-cab">
+        <p class="ahlan" lang="ar" dir="rtl" title="Seja bem-vindo">أهلاً وسهلاً</p>
+        <p class="selo" id="selo" hidden></p>
+        <h1 id="hero-titulo">Pizza e esfiha em Praia Grande. Escolha a unidade mais perto e peça pelo WhatsApp.</h1>
+        <p class="hero-sub">Só entrega e retirada, sem salão.</p>
       </div>
-
-      <div class="wrap">
-        <div class="seletor">
-          <h2 class="seletor-tit" id="seletor-tit">Qual unidade atende você?</h2>
-          <div class="seletor-grid" data-seletor role="group" aria-labelledby="seletor-tit"></div>
-        </div>
-      </div>
-    </section>
-    <div class="friso" aria-hidden="true"></div>
-
-    <!-- ============ PEDIDO DIRETO ============ -->
-    <section class="direto" id="direto" aria-labelledby="direto-titulo">
-      <div class="wrap direto-grid">
-        <!-- FOTO ILUSTRATIVA: trocar por foto real (img/forno-chef.webp) -->
-        <div class="direto-foto arco" data-reveal>
-          <img src="img/forno-chef.webp" srcset="img/forno-chef-sm.webp 640w, img/forno-chef.webp 1000w" sizes="(min-width: 1024px) 560px, 100vw" alt="Pizza entrando no forno a lenha com a pá" loading="lazy" decoding="async" width="1000" height="667">
-        </div>
-        <div class="direto-texto" data-reveal>
-          <h2 id="direto-titulo">Mais barato que no aplicativo</h2>
-          <p id="direto-texto"></p>
-          <a class="btn btn-escuro" href="#inicio" data-wa target="_blank" rel="noopener">Pedir direto no WhatsApp</a>
-        </div>
-      </div>
+      <div class="split" data-seletor role="group" aria-label="Qual unidade atende você?"></div>
     </section>
 
     <!-- ============ CARDÁPIO ============ -->
     <section class="cardapio" id="cardapio" aria-labelledby="cardapio-titulo">
       <div class="wrap">
-        <div class="cab-linha" data-reveal>
+        <div class="cab">
           <h2 id="cardapio-titulo">Cardápio</h2>
           <p class="cab-sub" id="tempo-unidade">Escolha a unidade para ver o tempo de entrega</p>
         </div>
-        <p class="pico" data-pico role="note"></p>
         <p class="menu-aviso" id="menu-aviso" hidden></p>
 
         <div class="menu-layout">
@@ -135,72 +84,48 @@
             <p class="cart-total">Total dos itens <strong data-cart-total>R$ 0,00</strong></p>
             <button type="button" class="btn btn-primario btn-full" data-abrir-pedido data-cart-send disabled>Enviar pedido</button>
             <p class="cart-nota">Taxa de entrega combinada no WhatsApp.</p>
+            <p class="pico" data-pico role="note"></p>
           </aside>
         </div>
       </div>
     </section>
-    <div class="friso" aria-hidden="true"></div>
 
     <!-- ============ COMO PEDIR ============ -->
     <section class="como" id="como-pedir" aria-labelledby="como-titulo">
       <div class="wrap como-grid">
-        <div class="como-cab" data-reveal>
-          <h2 id="como-titulo">Como pedir pelo site</h2>
-          <p>Pagamento na entrega ou na retirada: Pix, cartão ou dinheiro, com troco se precisar. A taxa de entrega é combinada no WhatsApp.</p>
-        </div>
-        <ol class="linha-tempo" data-reveal>
-          <li>
-            <h3>Escolha a unidade</h3>
-            <p>Flórida ou Canto do Forte. O site guarda a escolha para a próxima vez.</p>
-          </li>
-          <li>
-            <h3>Monte o pedido</h3>
-            <p>Itens e quantidades, entrega ou retirada, endereço e forma de pagamento.</p>
-          </li>
-          <li>
-            <h3>Envie no WhatsApp</h3>
-            <p>A mensagem abre pronta no WhatsApp da unidade. A cozinha confirma a taxa e o tempo.</p>
-          </li>
+        <h2 id="como-titulo">Como pedir pelo site</h2>
+        <ol class="passos">
+          <li><h3>Escolha a unidade</h3><p>Flórida ou Canto do Forte. O site guarda a escolha para a próxima vez.</p></li>
+          <li><h3>Monte o pedido</h3><p>Itens e quantidades, entrega ou retirada, endereço e forma de pagamento.</p></li>
+          <li><h3>Envie no WhatsApp</h3><p>A mensagem abre pronta no WhatsApp da unidade. A cozinha confirma a taxa e o tempo.</p></li>
         </ol>
+        <p class="como-pag">Pagamento na entrega ou na retirada: Pix, cartão ou dinheiro, com troco se precisar.</p>
       </div>
     </section>
 
     <!-- ============ GALERIA ============ -->
     <!-- FOTOS ILUSTRATIVAS de banco gratuito (ver CREDITOS.md). Trocar pelas fotos reais da Hiran Abiff mantendo os nomes dos arquivos em /img -->
-    <section class="galeria" id="galeria" aria-labelledby="galeria-titulo">
-      <div class="wrap">
-        <div class="cab-linha" data-reveal>
-          <h2 id="galeria-titulo">Galeria</h2>
-          <a class="link-seta" href="#" data-ig target="_blank" rel="noopener">Mais fotos no<span data-ig-handle>@hiranabiffpizzaria</span></a>
-        </div>
-        <div class="mosaico">
-          <figure class="m1" data-reveal><img src="img/pizza-prato.webp" srcset="img/pizza-prato-sm.webp 560w, img/pizza-prato.webp 900w" sizes="(min-width: 1024px) 45vw, (min-width: 600px) 50vw, 100vw" alt="Pizza de mussarela e manjericão servida no prato, vista de cima" loading="lazy" decoding="async" width="900" height="900"></figure>
-          <figure class="m2" data-reveal><img src="img/massa.webp" srcset="img/massa-xs.webp 400w, img/massa-sm.webp 640w, img/massa.webp 1000w" sizes="(min-width: 1024px) 28vw, (min-width: 600px) 25vw, 50vw" alt="Mãos segurando uma bola de massa de pizza" loading="lazy" decoding="async" width="1000" height="667"></figure>
-          <figure class="m3" data-reveal><img src="img/esfiha-aberta.webp" srcset="img/esfiha-aberta-xs.webp 400w, img/esfiha-aberta-sm.webp 640w, img/esfiha-aberta.webp 1000w" sizes="(min-width: 1024px) 14vw, (min-width: 600px) 25vw, 50vw" alt="Esfiha aberta de carne com limão e salsinha" loading="lazy" decoding="async" width="1000" height="667"></figure>
-          <figure class="m4" data-reveal><img src="img/pizza-calabresa.webp" srcset="img/pizza-calabresa-sm.webp 640w, img/pizza-calabresa.webp 900w" sizes="(min-width: 1024px) 28vw, (min-width: 600px) 50vw, 50vw" alt="Pizza de calabresa com azeitonas" loading="lazy" decoding="async" width="900" height="600"></figure>
-          <figure class="m5" data-reveal><img src="img/farinha.webp" srcset="img/farinha-xs.webp 400w, img/farinha-sm.webp 640w, img/farinha.webp 1000w" sizes="(min-width: 1024px) 28vw, (min-width: 600px) 50vw, 100vw" alt="Mão polvilhando farinha sobre a bancada" loading="lazy" decoding="async" width="1000" height="667"></figure>
-          <figure class="m6" data-reveal><img src="img/esfihas-pilha.webp" srcset="img/esfihas-pilha-sm.webp 640w, img/esfihas-pilha.webp 1000w" sizes="(min-width: 1024px) 56vw, (min-width: 600px) 50vw, 50vw" alt="Esfihas abertas recém-assadas empilhadas no balcão" loading="lazy" decoding="async" width="1000" height="667"></figure>
-        </div>
+    <section class="galeria" id="galeria" aria-label="Fotos">
+      <div class="faixa-fotos">
+        <img src="img/pizza-prato-sm.webp" srcset="img/pizza-prato-sm.webp 560w, img/pizza-prato.webp 900w" sizes="(min-width: 768px) 25vw, 70vw" alt="Pizza de mussarela e manjericão servida no prato, vista de cima" loading="lazy" decoding="async" width="900" height="900">
+        <img src="img/esfiha-aberta-sm.webp" srcset="img/esfiha-aberta-xs.webp 400w, img/esfiha-aberta-sm.webp 640w, img/esfiha-aberta.webp 1000w" sizes="(min-width: 768px) 25vw, 70vw" alt="Esfiha aberta de carne com limão e salsinha" loading="lazy" decoding="async" width="1000" height="667">
+        <img src="img/massa-sm.webp" srcset="img/massa-xs.webp 400w, img/massa-sm.webp 640w, img/massa.webp 1000w" sizes="(min-width: 768px) 25vw, 70vw" alt="Mãos segurando uma bola de massa de pizza" loading="lazy" decoding="async" width="1000" height="667">
+        <img src="img/forno-chef-sm.webp" srcset="img/forno-chef-sm.webp 640w, img/forno-chef.webp 1000w" sizes="(min-width: 768px) 25vw, 70vw" alt="Pizza entrando no forno a lenha com a pá" loading="lazy" decoding="async" width="1000" height="667">
+        <img src="img/pizza-calabresa-sm.webp" srcset="img/pizza-calabresa-sm.webp 640w, img/pizza-calabresa.webp 900w" sizes="(min-width: 768px) 25vw, 70vw" alt="Pizza de calabresa com azeitonas" loading="lazy" decoding="async" width="900" height="600">
       </div>
+      <p class="wrap galeria-ig">Mais fotos no Instagram <a href="#" data-ig target="_blank" rel="noopener" data-ig-handle>@hiranabiffpizzaria</a></p>
     </section>
-    <div class="friso" aria-hidden="true"></div>
 
     <!-- ============ UNIDADES ============ -->
     <section class="unidades" id="unidades" aria-labelledby="unidades-titulo">
       <div class="wrap">
-        <div class="cab-linha" data-reveal>
+        <div class="cab">
           <h2 id="unidades-titulo">Unidades</h2>
           <p class="cab-sub">Nenhuma das duas tem salão: é entrega ou retirada no balcão.</p>
         </div>
         <div id="lista-unidades" class="lista-unidades"></div>
-      </div>
-    </section>
-
-    <!-- ============ AVALIAÇÕES ============ -->
-    <section class="avaliacoes" id="avaliacoes" aria-labelledby="av-titulo">
-      <div class="wrap">
-        <div class="av-card" data-reveal>
-          <h2 id="av-titulo">Nota no Google</h2>
+        <div class="avaliacoes" id="avaliacoes" aria-labelledby="av-titulo">
+          <h3 id="av-titulo">Nota no Google</h3>
           <div id="avaliacao" class="av-box"></div>
         </div>
       </div>
@@ -209,34 +134,21 @@
 
   <!-- ============ RODAPÉ ============ -->
   <footer class="rodape">
-    <div class="wrap">
-      <div class="rod-grid">
-        <div class="rod-marca">
-          <p class="marca" data-marca></p>
-          <p class="rod-bio" data-bio></p>
-          <p class="rod-so">Atendemos só por entrega e retirada. Não temos mesas no local.</p>
-          <a class="rod-ig" href="#" data-ig target="_blank" rel="noopener" aria-label="Instagram da Hiran Abiff"><svg class="ic" aria-hidden="true"><use href="#ic-ig"/></svg></a>
-        </div>
-        <nav class="rod-col" aria-labelledby="rod-links">
-          <h3 id="rod-links">Links rápidos</h3>
-          <a href="#cardapio">Cardápio</a>
-          <a href="#como-pedir">Como pedir</a>
-          <a href="#galeria">Galeria</a>
-          <a href="#unidades">Unidades</a>
-          <a href="#avaliacoes">Avaliações</a>
-        </nav>
-        <nav class="rod-col" aria-labelledby="rod-cardapio">
-          <h3 id="rod-cardapio">Cardápio</h3>
-          <div id="rodape-categorias"></div>
-        </nav>
-        <div class="rod-unidades" id="rodape-unidades"></div>
-        <div class="rod-col rod-insta">
-          <h3>Instagram</h3>
-          <a href="#" data-ig target="_blank" rel="noopener"><span data-ig-handle>@hiranabiffpizzaria</span></a>
-        </div>
+    <div class="friso" aria-hidden="true"></div>
+    <div class="wrap rod-grid">
+      <div class="rod-marca">
+        <p class="marca" data-marca></p>
+        <p class="rod-bio" data-bio></p>
+        <p class="rod-so">Atendemos só por entrega e retirada. Não temos mesas no local.</p>
+        <p><a href="#" data-ig target="_blank" rel="noopener">Instagram <span data-ig-handle>@hiranabiffpizzaria</span></a></p>
       </div>
-      <p class="rod-legal">© <span id="ano"></span> Hiran Abiff Pizzaria e Esfiharia · Praia Grande - SP · Fotos ilustrativas de banco de imagens (<a href="CREDITOS.md">créditos</a>)</p>
+      <nav class="rod-col" aria-labelledby="rod-cardapio">
+        <h3 id="rod-cardapio">Cardápio</h3>
+        <div id="rodape-categorias"></div>
+      </nav>
+      <div class="rod-unidades" id="rodape-unidades"></div>
     </div>
+    <p class="wrap rod-legal">© <span id="ano"></span> Hiran Abiff Pizzaria e Esfiharia, Praia Grande - SP. Fotos ilustrativas de banco de imagens (<a href="CREDITOS.md">créditos</a>).</p>
   </footer>
 
   <!-- ============ CARRINHO FIXO (CELULAR) ============ -->
@@ -361,6 +273,6 @@
     </defs>
   </svg>
 
-  <script src="js/app.js?v=5" defer></script>
+  <script src="js/app.js?v=21" defer></script>
 </body>
 </html>

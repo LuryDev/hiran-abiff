@@ -36,6 +36,7 @@ const CONFIG = {
   unidades: {
     florida: {
       id: 'florida',
+      foto: 'img/forno-lenha-sm.webp', // foto do topo (trocar por foto real da unidade)
       nome: 'Flórida',
       bairro: 'Flórida',
       endereco: 'Av. Presidente Kennedy, 18.525',
@@ -53,6 +54,7 @@ const CONFIG = {
     },
     forte: {
       id: 'forte',
+      foto: 'img/esfihas-pilha-sm.webp', // foto do topo (trocar por foto real da unidade)
       nome: 'Canto do Forte',
       bairro: 'Canto do Forte',
       endereco: 'R. Mário Tamashiro, 300',
@@ -210,14 +212,15 @@ const CONFIG = {
   // ---------- seletor de unidade (hero e diálogo) ----------
   function cardUnidade(u) {
     const st = statusAgora(u);
+    const sel = unidade === u.id;
     return `
-      <span class="uc-ic"><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg></span>
+      ${u.foto ? `<img class="uc-foto" src="${esc(u.foto)}" srcset="${esc(u.foto)} 640w, ${esc(u.foto.replace('-sm.webp', '.webp'))} 1200w" sizes="(min-width: 768px) 50vw, 100vw" alt="" loading="eager" decoding="async" width="640" height="427">` : ''}
       <span class="uc-corpo">
-        <span class="uc-top"><span class="uc-nome">${esc(u.nome)}</span>${u.nova ? '<span class="tag-nova">Unidade nova</span>' : ''}</span>
-        <span class="uc-end">${esc(u.endereco)} · ${esc(u.bairro)}</span>
-        <span class="uc-meta"><span><svg class="ic" aria-hidden="true"><use href="#ic-relogio"/></svg>Entrega em ${esc(u.tempoEntrega)}</span>${st ? `<span class="uc-st ${st.aberto ? 'is-open' : ''}">${esc(st.texto)}</span>` : ''}</span>
-      </span>
-      <span class="uc-cta"><span class="uc-cta-txt">${unidade === u.id ? 'Selecionada' : 'Escolher'}</span><svg class="ic" aria-hidden="true"><use href="#${unidade === u.id ? 'ic-check' : 'ic-seta'}"/></svg></span>`;
+        <span class="uc-nome">${esc(u.nome)}</span>
+        <span class="uc-end">${esc(u.endereco)}, ${esc(u.bairro)}</span>
+        <span class="uc-meta">${u.nova ? '<span class="tag-nova">Unidade nova</span>' : ''}${st ? `<span class="uc-st ${st.aberto ? 'is-open' : ''}">${esc(st.texto)}</span>` : ''}<span>Entrega em ${esc(u.tempoEntrega)}</span></span>
+        <span class="uc-cta">${sel ? 'Unidade escolhida' : 'Pedir desta unidade'}</span>
+      </span>`;
   }
   function renderSeletores() {
     $$('[data-seletor]').forEach(box => {
@@ -477,7 +480,7 @@ const CONFIG = {
             <li><svg class="ic" aria-hidden="true"><use href="#ic-chat"/></svg><span><a href="https://wa.me/${u.whatsapp}">WhatsApp ${waFone(u.whatsapp)}</a></span></li>
             <li><svg class="ic" aria-hidden="true"><use href="#ic-fone"/></svg><span><a href="tel:+55${u.telefone}">Telefone ${fone(u.telefone)}</a></span></li>
           </ul>
-          ${u.nota ? `<p class="un-nota">${estrelas(u.nota.valor)} <strong>${String(u.nota.valor).replace('.', ',')}</strong> no Google · ${u.nota.total} avaliações</p>` : ''}
+          ${u.nota ? `<p class="un-nota">${estrelas(u.nota.valor)} <strong>${String(u.nota.valor).replace('.', ',')}</strong> no Google, ${u.nota.total} avaliações</p>` : ''}
           <p class="un-seo">${esc(u.textoSeo)}</p>
           <div class="un-acoes">
             <button type="button" class="btn btn-primario" data-escolher="${u.id}" data-ir-cardapio>Pedir na ${esc(u.nome)}</button>
