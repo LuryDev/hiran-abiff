@@ -180,6 +180,15 @@ const CONFIG = {
         ? `<img src="${esc(CONFIG.marca.logo)}" alt="${esc(CONFIG.marca.nomeCompleto)}" width="140" height="48">`
         : `<span class="marca-nome">${esc(CONFIG.marca.nome)}</span><span class="marca-sub">Pizzaria e Esfiharia</span>`;
     });
+    // nota no selo do hero (só se houver nota)
+    const badge = $('#hero-badge');
+    if (badge && U.florida && U.florida.nota) {
+      badge.hidden = false;
+      $('[data-badge-nota]', badge).textContent = String(U.florida.nota.valor).replace('.', ',');
+    }
+    // categorias no rodapé
+    const rc = $('#rodape-categorias');
+    if (rc) rc.innerHTML = CONFIG.cardapio.categorias.map(c => `<a href="#cardapio" data-ir-tab="${esc(c.id)}">${esc(c.nome)}</a>`).join('');
     $$('[data-bio]').forEach(el => { el.textContent = CONFIG.marca.bio; });
     const selo = $('#selo');
     if (selo) { selo.hidden = !CONFIG.selo.ativo; selo.textContent = CONFIG.selo.texto; }
@@ -202,10 +211,13 @@ const CONFIG = {
   function cardUnidade(u) {
     const st = statusAgora(u);
     return `
-      <span class="uc-top"><span class="uc-nome">${esc(u.nome)}</span>${u.nova ? '<span class="tag-nova">Unidade nova</span>' : ''}</span>
-      <span class="uc-end">${esc(u.endereco)} · ${esc(u.bairro)}</span>
-      <span class="uc-meta"><span>Entrega em ${esc(u.tempoEntrega)}</span>${st ? `<span class="uc-st ${st.aberto ? 'is-open' : ''}">${esc(st.texto)}</span>` : ''}</span>
-      <span class="uc-cta">Pedir daqui</span>`;
+      <span class="uc-ic"><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg></span>
+      <span class="uc-corpo">
+        <span class="uc-top"><span class="uc-nome">${esc(u.nome)}</span>${u.nova ? '<span class="tag-nova">Unidade nova</span>' : ''}</span>
+        <span class="uc-end">${esc(u.endereco)} · ${esc(u.bairro)}</span>
+        <span class="uc-meta"><span><svg class="ic" aria-hidden="true"><use href="#ic-relogio"/></svg>Entrega em ${esc(u.tempoEntrega)}</span>${st ? `<span class="uc-st ${st.aberto ? 'is-open' : ''}">${esc(st.texto)}</span>` : ''}</span>
+      </span>
+      <span class="uc-cta"><span class="uc-cta-txt">${unidade === u.id ? 'Selecionada' : 'Escolher'}</span><svg class="ic" aria-hidden="true"><use href="#${unidade === u.id ? 'ic-check' : 'ic-seta'}"/></svg></span>`;
   }
   function renderSeletores() {
     $$('[data-seletor]').forEach(box => {
@@ -249,6 +261,9 @@ const CONFIG = {
     // tempo estimado no cardápio
     const t = $('#tempo-unidade');
     if (t) t.textContent = u ? `Unidade ${u.nome}: entrega em ${u.tempoEntrega}` : 'Escolha a unidade para ver o tempo de entrega';
+    $$('[data-tempo]').forEach(el => { el.textContent = `Em ${(u || U.florida).tempoEntrega}`; });
+    const tf = $('[data-topbar-fone]');
+    if (tf) tf.textContent = u ? `WhatsApp ${u.nome} ${waFone(u.whatsapp)}` : Object.values(U).map(x => `${x.nome} ${waFone(x.whatsapp)}`).join(' · ');
     // diálogo do pedido
     $$('input[name="unidade"]').forEach(r => { r.checked = r.value === unidade; });
     atualizarPico();
@@ -285,7 +300,7 @@ const CONFIG = {
                 ${(it.opcoes || [null]).map(o => {
                   const k = o ? `${it.id}|${o.nome}` : it.id;
                   return `<button type="button" class="btn-add" data-add="${esc(k)}" aria-label="Adicionar ${esc(it.nome)}${o ? ' ' + esc(o.nome) : ''} ao pedido">
-                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>${o ? esc(o.nome) : 'Adicionar'}</button>`;
+                    <svg class="ic" aria-hidden="true"><use href="#ic-mais"/></svg>${o ? esc(o.nome) : 'Adicionar'}</button>`;
                 }).join('')}
               </div>
             </li>`).join('')}
@@ -329,9 +344,9 @@ const CONFIG = {
       <li>
         <span class="cl-nome">${esc(itens[k].nome)}<small>${brl(itens[k].preco)} cada</small></span>
         <span class="qty">
-          <button type="button" data-qtd="${esc(k)}" data-d="-1" aria-label="Remover um ${esc(itens[k].nome)}">−</button>
+          <button type="button" data-qtd="${esc(k)}" data-d="-1" aria-label="Remover um ${esc(itens[k].nome)}"><svg class="ic" aria-hidden="true"><use href="#ic-menos"/></svg></button>
           <output aria-live="polite">${cart[k]}</output>
-          <button type="button" data-qtd="${esc(k)}" data-d="1" aria-label="Adicionar mais um ${esc(itens[k].nome)}">+</button>
+          <button type="button" data-qtd="${esc(k)}" data-d="1" aria-label="Adicionar mais um ${esc(itens[k].nome)}"><svg class="ic" aria-hidden="true"><use href="#ic-mais"/></svg></button>
         </span>
         <span class="cl-sub">${brl(itens[k].preco * cart[k])}</span>
       </li>`).join('')}</ul>`;
@@ -435,37 +450,42 @@ const CONFIG = {
 
   // ---------- unidades ----------
   function estrelas(v) {
-    return `<span class="stars" aria-hidden="true">${[1, 2, 3, 4, 5].map(i => {
-      const fill = Math.max(0, Math.min(1, v - (i - 1)));
-      return `<svg viewBox="0 0 24 24"><defs><linearGradient id="s${i}"><stop offset="${fill * 100}%" stop-color="currentColor"/><stop offset="${fill * 100}%" stop-color="transparent"/></linearGradient></defs><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="url(#s${i})" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
-    }).join('')}</span>`;
+    // estrelas em CSS: camada cheia recortada pela nota
+    const pct = Math.max(0, Math.min(100, (v / 5) * 100));
+    const cinco = '<svg class="ic" aria-hidden="true"><use href="#ic-estrela"/></svg>'.repeat(5);
+    return `<span class="stars" aria-hidden="true"><span class="stars-base">${cinco}</span><span class="stars-cheia" style="width:${pct}%">${cinco}</span></span>`;
   }
   function renderUnidades() {
     const box = $('#lista-unidades');
     box.innerHTML = Object.values(U).map(u => {
       const st = statusAgora(u);
       return `
-      <article class="unidade" id="unidade-${u.id}" aria-labelledby="un-${u.id}">
+      <article class="unidade" id="unidade-${u.id}" aria-labelledby="un-${u.id}" data-reveal>
+        <div class="un-mapa">
+          <iframe title="Mapa da unidade ${esc(u.nome)}" data-src="${embedUrl(u)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
         <div class="un-info">
-          <p class="un-kicker">${u.nova ? '<span class="tag-nova">Unidade nova</span>' : 'Unidade'}</p>
-          <h3 id="un-${u.id}" class="un-nome">${esc(u.nome)}</h3>
-          <p class="un-so">Só entrega e retirada · sem mesas no local</p>
-          <dl class="un-dados">
-            <div><dt>Endereço</dt><dd>${esc(u.endereco)}<br>${esc(u.bairro)}, ${esc(CONFIG.marca.cidade)} - ${esc(CONFIG.marca.estado)}</dd></div>
-            <div><dt>Horário</dt><dd>${esc(horarioTexto(u))}${st ? `<br><span class="uc-st ${st.aberto ? 'is-open' : ''}">${esc(st.texto)}</span>` : ''}</dd></div>
-            <div><dt>Tempo de entrega</dt><dd>${esc(u.tempoEntrega)}</dd></div>
-            <div><dt>Contato</dt><dd><a href="https://wa.me/${u.whatsapp}">WhatsApp ${waFone(u.whatsapp)}</a><br><a href="tel:+55${u.telefone}">Telefone ${fone(u.telefone)}</a></dd></div>
-          </dl>
+          <div class="un-cab">
+            <h3 id="un-${u.id}" class="un-nome">${esc(u.nome)}</h3>
+            ${u.nova ? '<span class="tag-nova">Unidade nova</span>' : ''}
+          </div>
+          <p class="un-so">Só entrega e retirada. Sem mesas no local.</p>
+          <ul class="un-dados">
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg><span>${esc(u.endereco)}<br>${esc(u.bairro)}, ${esc(CONFIG.marca.cidade)} - ${esc(CONFIG.marca.estado)}</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-relogio"/></svg><span>${esc(horarioTexto(u))}${st ? `<br><span class="uc-st ${st.aberto ? 'is-open' : ''}">${esc(st.texto)}</span>` : ''}</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-moto"/></svg><span>Entrega em ${esc(u.tempoEntrega)}</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-chat"/></svg><span><a href="https://wa.me/${u.whatsapp}">WhatsApp ${waFone(u.whatsapp)}</a></span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#ic-fone"/></svg><span><a href="tel:+55${u.telefone}">Telefone ${fone(u.telefone)}</a></span></li>
+          </ul>
           ${u.nota ? `<p class="un-nota">${estrelas(u.nota.valor)} <strong>${String(u.nota.valor).replace('.', ',')}</strong> no Google · ${u.nota.total} avaliações</p>` : ''}
           <p class="un-seo">${esc(u.textoSeo)}</p>
           <div class="un-acoes">
             <button type="button" class="btn btn-primario" data-escolher="${u.id}" data-ir-cardapio>Pedir na ${esc(u.nome)}</button>
-            <a class="btn btn-linha" href="${rotaUrl(u)}" target="_blank" rel="noopener">Como chegar para retirar</a>
+            <a class="btn btn-linha" href="${rotaUrl(u)}" target="_blank" rel="noopener">Como chegar</a>
           </div>
+          ${u.ifood ? `<p class="un-link">Também no app: <a href="${esc(u.ifood)}" target="_blank" rel="noopener">iFood</a></p>` : ''}
+          ${u.sistemaPedidos ? `<p class="un-link">Ou peça pelo <a href="${esc(u.sistemaPedidos)}" target="_blank" rel="noopener">sistema de pedidos online</a></p>` : ''}
           ${u.fichaGoogle && !u.nota ? `<p class="un-link"><a href="${esc(u.fichaGoogle)}" target="_blank" rel="noopener">Ver no Google</a></p>` : ''}
-        </div>
-        <div class="un-mapa">
-          <iframe title="Mapa da unidade ${esc(u.nome)}" data-src="${embedUrl(u)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </article>`;
     }).join('');
@@ -487,19 +507,19 @@ const CONFIG = {
       <div class="av-info">
         ${estrelas(u.nota.valor)}
         <p>Nota da unidade Flórida no Google, com <strong>${u.nota.total} avaliações</strong> de clientes.</p>
-        <a class="link-seta" href="${esc(u.fichaGoogle)}" target="_blank" rel="noopener">Ver avaliações no Google <svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="link-seta" href="${esc(u.fichaGoogle)}" target="_blank" rel="noopener">Ver avaliações no Google<svg class="ic" aria-hidden="true"><use href="#ic-seta"/></svg></a>
       </div>`;
   }
 
   // ---------- rodapé ----------
   function renderRodape() {
     $('#rodape-unidades').innerHTML = Object.values(U).map(u => `
-      <div>
-        <h3>${esc(u.nome)}</h3>
-        <p>${esc(u.endereco)}, ${esc(u.bairro)}<br>${esc(CONFIG.marca.cidade)} - ${esc(CONFIG.marca.estado)}</p>
-        <p>${esc(horarioTexto(u))}</p>
-        <p><a href="https://wa.me/${u.whatsapp}">WhatsApp ${waFone(u.whatsapp)}</a></p>
-        <p><a href="${rotaUrl(u)}" target="_blank" rel="noopener">Como chegar</a></p>
+      <div class="rod-col">
+        <h3>Unidade ${esc(u.nome)}</h3>
+        <p class="rod-item"><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg><span>${esc(u.endereco)}, ${esc(u.bairro)}<br>${esc(CONFIG.marca.cidade)} - ${esc(CONFIG.marca.estado)}</span></p>
+        <p class="rod-item"><svg class="ic" aria-hidden="true"><use href="#ic-relogio"/></svg><span>${esc(horarioTexto(u))}</span></p>
+        <p class="rod-item"><svg class="ic" aria-hidden="true"><use href="#ic-chat"/></svg><a href="https://wa.me/${u.whatsapp}">WhatsApp ${waFone(u.whatsapp)}</a></p>
+        <p class="rod-item"><svg class="ic" aria-hidden="true"><use href="#ic-seta"/></svg><a href="${rotaUrl(u)}" target="_blank" rel="noopener">Como chegar</a></p>
       </div>`).join('');
     $('#ano').textContent = new Date().getFullYear();
   }
@@ -543,6 +563,8 @@ const CONFIG = {
 
   // ---------- eventos ----------
   document.addEventListener('click', e => {
+    const tabLink = e.target.closest('[data-ir-tab]');
+    if (tabLink) { const tb = $('#tab-' + tabLink.dataset.irTab); if (tb) tb.click(); }
     const t = e.target.closest('[data-escolher],[data-add],[data-qtd],[data-abrir-pedido],[data-trocar-unidade],[data-wa],[data-fechar]');
     if (!t) return;
     if (t.matches('[data-escolher]')) {
@@ -570,6 +592,16 @@ const CONFIG = {
   const hdr = $('.hdr');
   const onScroll = () => hdr.classList.toggle('is-scrolled', window.scrollY > 8);
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // menu destaca a seção visível
+  const navLinks = $$('.hdr-nav a');
+  if ('IntersectionObserver' in window) {
+    const spy = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      navLinks.forEach(a => { if (a.getAttribute('href') === '#' + en.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    ['inicio', 'cardapio', 'como-pedir', 'galeria', 'unidades', 'avaliacoes'].forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
+  }
 
   // ---------- início ----------
   renderMarca(); renderDireto(); renderCardapio(); renderUnidades(); renderAvaliacoes(); renderRodape();
