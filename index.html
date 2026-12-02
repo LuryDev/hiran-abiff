@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hiran Abiff Pizzaria e Esfiharia | Pizza e esfiha delivery em Praia Grande: Flórida e Canto do Forte</title>
+  <meta name="description" content="Peça pizza e esfiha direto no WhatsApp da Hiran Abiff, em Praia Grande - SP. Duas unidades, Flórida e Canto do Forte, só entrega e retirada. Monte seu pedido no cardápio digital.">
+  <link rel="canonical" href="https://hiran-abiff.vercel.app/">
+  <meta name="theme-color" content="#b3261e">
+  <meta property="og:type" content="restaurant.restaurant">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Hiran Abiff Pizzaria e Esfiharia">
+  <meta property="og:title" content="Hiran Abiff · Pizza e esfiha delivery em Praia Grande">
+  <meta property="og:description" content="Unidades Flórida e Canto do Forte. Monte o pedido no site e envie direto pelo WhatsApp.">
+  <meta property="og:url" content="https://hiran-abiff.vercel.app/">
+  <meta property="og:image" content="https://hiran-abiff.vercel.app/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap">
+  <link rel="preload" as="image" href="img/forno-lenha.webp" imagesrcset="img/forno-lenha-sm.webp 640w, img/forno-lenha.webp 1600w" imagesizes="(min-width: 1024px) 45vw, 100vw" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js-on")</script>
+  <!-- JSON-LD (Restaurant por unidade) é gerado em js/app.js a partir do objeto CONFIG -->
+</head>
+<body>
+  <a class="skip" href="#cardapio">Pular para o cardápio</a>
+
+  <!-- Formas orgânicas (manchas de molho / massa) usadas como fundo discreto -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="mancha-1" d="M62 8c22-6 47 4 58 24 9 17 2 33 10 49 8 17 2 40-17 48-20 9-38-4-58 0-22 5-46-2-53-24-6-19 9-31 7-50C7 34 37 15 62 8z"/>
+      <path id="mancha-2" d="M70 4c30 2 58 22 56 52-1 21-20 26-22 46-3 25-30 34-52 25C32 119 9 108 5 84 1 62 18 54 18 34 18 15 44 2 70 4z"/>
+    </defs>
+  </svg>
+
+  <!-- ============ CABEÇALHO ============ -->
+  <header class="hdr">
+    <div class="wrap hdr-in">
+      <a href="#inicio" class="marca" data-marca aria-label="Hiran Abiff, início"><!-- logo: ver CONFIG.marca.logo --></a>
+      <nav class="hdr-nav" aria-label="Seções">
+        <a href="#cardapio">Cardápio</a>
+        <a href="#como-pedir">Como pedir</a>
+        <a href="#unidades">Unidades</a>
+      </nav>
+      <div class="hdr-acoes">
+        <button type="button" class="hdr-unidade" id="hdr-unidade" data-trocar-unidade>
+          <svg viewBox="0 0 20 24" aria-hidden="true"><path d="M10 23s8-7.6 8-13.5A8 8 0 0 0 2 9.5C2 15.4 10 23 10 23z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="9.5" r="2.8" fill="currentColor"/></svg>
+          <span data-unidade-nome>Escolher unidade</span>
+        </button>
+        <button type="button" class="hdr-cart" data-abrir-pedido aria-label="Ver pedido">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 9h22l-2.2 13.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9a5 5 0 0 1 10 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span class="hdr-badge" data-cart-qtd data-bump>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <svg class="blob blob-hero" viewBox="0 0 130 130" aria-hidden="true"><use href="#mancha-2"/></svg>
+      <div class="wrap hero-grid">
+        <div class="hero-texto">
+          <p class="aviso-topo"><svg viewBox="0 0 40 24" aria-hidden="true" class="ic-moto"><use href="#ic-moto"/></svg> Só entrega e retirada. Não temos mesas no local.</p>
+          <p class="selo" id="selo" hidden></p>
+          <h1 id="hero-titulo">
+            <span class="h1-linha">Pizza e esfiha</span>
+            <span class="h1-linha">em Praia Grande,</span>
+            <span class="h1-linha h1-dest">direto da <span class="nowrap">cozinha
+              <svg class="fatia-gira" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-fatia"/></svg></span></span>
+          </h1>
+          <p class="hero-sub">Duas unidades, Flórida e Canto do Forte. Você monta o pedido aqui e ele chega pronto no WhatsApp da cozinha mais perto.</p>
+
+          <div class="seletor">
+            <h2 class="seletor-tit" id="seletor-tit">Qual unidade atende você?</h2>
+            <div class="seletor-grid" data-seletor role="group" aria-labelledby="seletor-tit"></div>
+          </div>
+        </div>
+        <!-- FOTO ILUSTRATIVA (banco gratuito). Trocar por foto real da Hiran Abiff: img/forno-lenha.webp -->
+        <div class="hero-foto">
+          <img src="img/forno-lenha.webp" srcset="img/forno-lenha-sm.webp 640w, img/forno-lenha.webp 1600w" sizes="(min-width: 1024px) 45vw, 100vw" alt="Pizza com queijo derretido assando no forno a lenha" width="1600" height="1067" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PEDIDO DIRETO ============ -->
+    <section class="direto" id="direto" aria-labelledby="direto-titulo">
+      <div class="wrap direto-in">
+        <svg class="ic-grande" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-balao"/></svg>
+        <div>
+          <h2 id="direto-titulo">Pedindo direto, o preço é do balcão</h2>
+          <p id="direto-texto"></p>
+        </div>
+        <a class="btn btn-escuro" href="#inicio" data-wa target="_blank" rel="noopener">Pedir direto no WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- ============ CARDÁPIO ============ -->
+    <section class="cardapio" id="cardapio" aria-labelledby="cardapio-titulo">
+      <div class="wrap">
+        <div class="cab-secao" data-reveal>
+          <h2 id="cardapio-titulo">Cardápio para montar seu pedido</h2>
+          <p class="cab-lado"><span id="tempo-unidade">Escolha a unidade para ver o tempo de entrega</span></p>
+        </div>
+        <p class="pico" data-pico role="note"></p>
+        <p class="menu-aviso" id="menu-aviso" hidden></p>
+
+        <div class="menu-layout">
+          <div class="menu-col">
+            <div class="menu-tabs" id="menu-tabs" role="tablist" aria-label="Categorias do cardápio"></div>
+            <div id="menu-panels"></div>
+          </div>
+
+          <aside class="cart-side" aria-labelledby="cart-side-tit">
+            <h3 id="cart-side-tit">Seu pedido</h3>
+            <div data-cart-linhas></div>
+            <p class="cart-total">Total dos itens <strong data-cart-total>R$ 0,00</strong></p>
+            <button type="button" class="btn btn-primario btn-full" data-abrir-pedido data-cart-send disabled>Enviar pedido</button>
+            <p class="cart-nota">Taxa de entrega combinada no WhatsApp.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMO PEDIR ============ -->
+    <section class="como" id="como-pedir" aria-labelledby="como-titulo">
+      <div class="wrap">
+        <h2 id="como-titulo" data-reveal>Como pedir em três passos</h2>
+        <ol class="linha-tempo">
+          <li data-reveal>
+            <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-pino"/></svg>
+            <h3>Escolha a unidade</h3>
+            <p>Flórida ou Canto do Forte. O site lembra da sua escolha na próxima visita.</p>
+          </li>
+          <li data-reveal>
+            <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-esfiha"/></svg>
+            <h3>Monte o pedido</h3>
+            <p>Pizzas, esfihas e bebidas, a quantidade, entrega ou retirada e a forma de pagamento.</p>
+          </li>
+          <li data-reveal>
+            <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-forno"/></svg>
+            <h3>Envie no WhatsApp</h3>
+            <p>A mensagem sai completa para a cozinha da unidade. É só confirmar a taxa e o tempo.</p>
+          </li>
+        </ol>
+        <p class="pico pico-como" data-pico role="note"></p>
+      </div>
+    </section>
+
+    <!-- ============ GALERIA ============ -->
+    <!-- FOTOS ILUSTRATIVAS de banco gratuito (ver CREDITOS.md). Trocar pelas fotos reais da Hiran Abiff mantendo os nomes dos arquivos em /img -->
+    <section class="galeria" id="galeria" aria-labelledby="galeria-titulo">
+      <div class="wrap">
+        <div class="cab-secao" data-reveal>
+          <h2 id="galeria-titulo">Do forno direto para a sua casa</h2>
+          <p class="cab-lado"><a class="link-seta" href="#" data-ig target="_blank" rel="noopener">Seguir <span data-ig-handle>@hiranabiffpizzaria</span> <svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        </div>
+        <div class="mosaico">
+          <figure class="m1" data-reveal><img src="img/forno-chef.webp" srcset="img/forno-chef-sm.webp 640w, img/forno-chef.webp 1000w" alt="Pizza entrando no forno a lenha com a pá" loading="lazy" decoding="async" sizes="(min-width: 1024px) 45vw, (min-width: 600px) 50vw, 100vw" width="1000" height="667"></figure>
+          <figure class="m2" data-reveal><img src="img/massa.webp" srcset="img/massa-xs.webp 400w, img/massa-sm.webp 640w, img/massa.webp 1000w" alt="Mãos segurando uma bola de massa de pizza" loading="lazy" decoding="async" sizes="(min-width: 1024px) 28vw, (min-width: 600px) 25vw, 50vw" width="1000" height="667"></figure>
+          <figure class="m3" data-reveal><img src="img/esfiha-aberta.webp" srcset="img/esfiha-aberta-xs.webp 400w, img/esfiha-aberta-sm.webp 640w, img/esfiha-aberta.webp 1000w" alt="Esfiha aberta de carne com limão e salsinha" loading="lazy" decoding="async" sizes="(min-width: 1024px) 14vw, (min-width: 600px) 25vw, 50vw" width="1000" height="667"></figure>
+          <figure class="m4" data-reveal><img src="img/molho.webp" srcset="img/molho-xs.webp 400w, img/molho-sm.webp 640w, img/molho.webp 900w" alt="Queijo sendo espalhado sobre o molho de tomate na massa" loading="lazy" decoding="async" sizes="(min-width: 1024px) 28vw, (min-width: 600px) 50vw, 50vw" width="900" height="600"></figure>
+          <figure class="m5" data-reveal><img src="img/pizza-calabresa.webp" srcset="img/pizza-calabresa-sm.webp 640w, img/pizza-calabresa.webp 900w" alt="Pizza de calabresa com azeitonas sobre fundo laranja" loading="lazy" decoding="async" sizes="(min-width: 1024px) 28vw, (min-width: 600px) 50vw, 100vw" width="900" height="600"></figure>
+          <figure class="m6" data-reveal><img src="img/farinha.webp" srcset="img/farinha-xs.webp 400w, img/farinha-sm.webp 640w, img/farinha.webp 1000w" alt="Mão polvilhando farinha sobre a bancada" loading="lazy" decoding="async" sizes="(min-width: 1024px) 56vw, (min-width: 600px) 50vw, 50vw" width="1000" height="667"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ UNIDADES ============ -->
+    <section class="unidades" id="unidades" aria-labelledby="unidades-titulo">
+      <div class="wrap">
+        <div class="cab-secao" data-reveal>
+          <h2 id="unidades-titulo">Nossas unidades em Praia Grande</h2>
+          <p class="cab-lado">Esfiharia e pizzaria só para entrega e retirada, sem salão.</p>
+        </div>
+        <div id="lista-unidades" class="lista-unidades"></div>
+      </div>
+    </section>
+
+    <!-- ============ AVALIAÇÕES ============ -->
+    <section class="avaliacoes" id="avaliacoes" aria-labelledby="av-titulo">
+      <div class="wrap av-in" data-reveal>
+        <h2 id="av-titulo">Avaliações no Google</h2>
+        <div id="avaliacao" class="av-box"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="rodape">
+    <svg class="blob blob-rodape" viewBox="0 0 130 130" aria-hidden="true"><use href="#mancha-1"/></svg>
+    <div class="wrap">
+      <div class="rod-topo">
+        <div>
+          <p class="marca marca-rod" data-marca></p>
+          <p class="rod-bio" data-bio></p>
+          <p class="rod-so">Atendemos só por entrega e retirada. Não temos mesas.</p>
+          <a class="btn btn-claro" href="#" data-ig target="_blank" rel="noopener">Seguir no Instagram</a>
+        </div>
+        <div class="rod-unidades" id="rodape-unidades"></div>
+      </div>
+      <p class="rod-legal">© <span id="ano"></span> Hiran Abiff Pizzaria e Esfiharia · Praia Grande - SP · Fotos ilustrativas de banco de imagens (<a href="CREDITOS.md">créditos</a>)</p>
+    </div>
+  </footer>
+
+  <!-- ============ CARRINHO FIXO (CELULAR) ============ -->
+  <div class="cart-bar" id="cart-bar" aria-hidden="true">
+    <div class="cart-bar-in">
+      <p><span class="cb-qtd" data-bump><span data-cart-qtd>0</span> itens</span><strong data-cart-total>R$ 0,00</strong></p>
+      <button type="button" class="btn btn-primario" data-abrir-pedido data-cart-send tabindex="-1">Enviar pedido</button>
+    </div>
+  </div>
+  <p class="sr-only" id="cart-status" role="status" aria-live="polite"></p>
+
+  <!-- ============ DIÁLOGO: ESCOLHER UNIDADE ============ -->
+  <dialog id="dlg-unidade" class="dlg" aria-labelledby="dlg-un-tit">
+    <div class="dlg-in">
+      <div class="dlg-cab">
+        <h2 id="dlg-un-tit">Qual unidade atende você?</h2>
+        <button type="button" class="dlg-x" data-fechar aria-label="Fechar">×</button>
+      </div>
+      <div class="seletor-grid" data-seletor></div>
+    </div>
+  </dialog>
+
+  <!-- ============ DIÁLOGO: PEDIDO ============ -->
+  <dialog id="dlg-pedido" class="dlg dlg-pedido" aria-labelledby="dlg-ped-tit">
+    <form id="form-pedido" class="dlg-in" novalidate>
+      <div class="dlg-cab">
+        <h2 id="dlg-ped-tit">Revisar e enviar pedido</h2>
+        <button type="button" class="dlg-x" data-fechar aria-label="Fechar">×</button>
+      </div>
+
+      <div data-cart-linhas></div>
+      <p class="cart-total">Total dos itens <strong data-cart-total>R$ 0,00</strong></p>
+
+      <fieldset>
+        <legend>Unidade</legend>
+        <div class="chips" id="pedido-unidades"></div>
+        <p class="erro" id="erro-unidade"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Entrega ou retirada</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="tipo" value="entrega" checked><span>Entrega</span></label>
+          <label class="chip"><input type="radio" name="tipo" value="retirada"><span>Retirada</span></label>
+        </div>
+        <p class="erro" id="erro-tipo"></p>
+        <p class="info-retirada" id="info-retirada" hidden></p>
+      </fieldset>
+
+      <div class="campo">
+        <label for="f-nome">Seu nome</label>
+        <input id="f-nome" name="nome" autocomplete="name" required>
+        <p class="erro" id="erro-nome"></p>
+      </div>
+
+      <div id="campos-entrega">
+        <div class="campo">
+          <label for="f-end">Rua e número</label>
+          <input id="f-end" name="endereco" autocomplete="street-address">
+          <p class="erro" id="erro-endereco"></p>
+        </div>
+        <div class="campo-duplo">
+          <div class="campo">
+            <label for="f-bairro">Bairro</label>
+            <input id="f-bairro" name="bairro" autocomplete="address-level3">
+            <p class="erro" id="erro-bairro"></p>
+          </div>
+          <div class="campo">
+            <label for="f-ref">Referência <span class="opc">(opcional)</span></label>
+            <input id="f-ref" name="referencia">
+          </div>
+        </div>
+      </div>
+
+      <div class="campo-duplo">
+        <div class="campo">
+          <label for="f-pag">Pagamento</label>
+          <select id="f-pag" name="pagamento"><option value="">Escolha</option></select>
+          <p class="erro" id="erro-pagamento"></p>
+        </div>
+        <div class="campo" id="campo-troco" hidden>
+          <label for="f-troco">Troco para <span class="opc">(opcional)</span></label>
+          <input id="f-troco" name="troco" inputmode="decimal" placeholder="R$ 100">
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="f-obs">Observações <span class="opc">(opcional)</span></label>
+        <textarea id="f-obs" name="obs" rows="2" placeholder="Ex.: sem cebola, meia calabresa meia mussarela"></textarea>
+      </div>
+
+      <p class="pico" data-pico role="note"></p>
+      <button type="submit" class="btn btn-primario btn-full" data-cart-send>
+        <svg viewBox="0 0 64 64" aria-hidden="true" class="ic-btn"><use href="#ic-balao"/></svg>
+        Enviar pedido no WhatsApp
+      </button>
+      <p class="pedido-ok" id="pedido-ok" hidden>Abrimos o WhatsApp com seu pedido. Não abriu? <a id="pedido-ok-link" href="#" target="_blank" rel="noopener">Toque aqui</a>.</p>
+      <p class="sec-opcao" id="pedido-secundario"></p>
+    </form>
+  </dialog>
+
+  <!-- ============ ÍCONES PRÓPRIOS (SVG) ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="ic-fatia" viewBox="0 0 64 64">
+      <path d="M8 14c15-8 33-8 48 0L33 58a1.2 1.2 0 0 1-2 0z" fill="#f4b41a" stroke="#1f1a17" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M8 14c15-8 33-8 48 0l-3 6C40 13 24 13 11 20z" fill="#c8571b" stroke="#1f1a17" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="26" cy="28" r="4.5" fill="#b3261e"/><circle cx="38" cy="30" r="4" fill="#b3261e"/><circle cx="32" cy="42" r="3.5" fill="#b3261e"/>
+    </symbol>
+    <symbol id="ic-moto" viewBox="0 0 40 24">
+      <circle cx="8" cy="18" r="4.5" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <circle cx="32" cy="18" r="4.5" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M12.5 18h11l4-9h-5M27.5 9l4.5 9M6 9h9v6H6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ic-pino" viewBox="0 0 64 64">
+      <path d="M32 60S12 40 12 25a20 20 0 0 1 40 0c0 15-20 35-20 35z" fill="#f4b41a" stroke="#1f1a17" stroke-width="3"/>
+      <circle cx="32" cy="25" r="7" fill="#b3261e" stroke="#1f1a17" stroke-width="3"/>
+    </symbol>
+    <symbol id="ic-esfiha" viewBox="0 0 64 64">
+      <path d="M32 6c6 0 24 26 26 40 1 8-52 8-52 0 2-14 20-40 26-40z" fill="#e7a24a" stroke="#1f1a17" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M32 20c4 6 12 17 13 24-8 2-18 2-26 0 1-7 9-18 13-24z" fill="#b3261e"/>
+      <circle cx="29" cy="34" r="2" fill="#f4b41a"/><circle cx="36" cy="38" r="2" fill="#f4b41a"/>
+    </symbol>
+    <symbol id="ic-forno" viewBox="0 0 64 64">
+      <path d="M6 56V36a26 26 0 0 1 52 0v20z" fill="#c8571b" stroke="#1f1a17" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M20 56V44a12 12 0 0 1 24 0v12z" fill="#1f1a17"/>
+      <path d="M32 54c-6 0-7-6-4-10 1 3 3 3 3 0 0-3 3-5 5-7-1 4 4 7 3 11-1 4-3 6-7 6z" fill="#f4b41a"/>
+      <path d="M4 56h56" stroke="#1f1a17" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ic-balao" viewBox="0 0 64 64">
+      <path d="M32 6C17 6 6 16 6 29c0 6 2 11 6 15l-3 13 13-6c3 1 6 2 10 2 15 0 26-10 26-24S47 6 32 6z" fill="currentColor"/>
+      <path d="M22 24c0 9 9 18 18 18l4-4-6-3-3 3c-4-1-8-5-9-9l3-3-3-6z" fill="var(--balao-ink, #fff)"/>
+    </symbol>
+  </svg>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
