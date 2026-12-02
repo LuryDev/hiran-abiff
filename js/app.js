@@ -480,7 +480,7 @@ const CONFIG = {
           ${u.nota ? `<p class="un-nota">${estrelas(u.nota.valor)} <strong>${String(u.nota.valor).replace('.', ',')}</strong> no Google · ${u.nota.total} avaliações</p>` : ''}
           <p class="un-seo">${esc(u.textoSeo)}</p>
           <div class="un-acoes">
-            <button type="button" class="btn btn-primario" data-escolher="${u.id}" data-ir-cardapio>Pedir na ${esc(u.nome)}</button>
+            <button type="button" class="btn btn-linha" data-escolher="${u.id}" data-ir-cardapio>Pedir na ${esc(u.nome)}</button>
             <a class="btn btn-linha" href="${rotaUrl(u)}" target="_blank" rel="noopener">Como chegar</a>
           </div>
           ${u.ifood ? `<p class="un-link">Também no app: <a href="${esc(u.ifood)}" target="_blank" rel="noopener">iFood</a></p>` : ''}
