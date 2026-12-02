@@ -23,3 +23,6 @@ Todo o conteúdo fica no objeto `CONFIG`, no topo de `js/app.js`:
 
 ## Rodar localmente
 Abra a pasta com qualquer servidor estático, por exemplo `npx serve .`
+
+## Ao alterar CSS ou JS
+Aumente o número em `css/style.css?v=N` e `js/app.js?v=N` no `index.html` para os visitantes receberem a versão nova.

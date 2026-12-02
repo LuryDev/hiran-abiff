@@ -457,3 +457,11 @@ legend { font-weight: 700; margin-bottom: 8px; padding: 0; font-size: 14.5px; }
   .marca-sub { font-size: 8px; letter-spacing: .12em; }
   .marca-sub::before, .marca-sub::after { width: 8px; }
 }
+@media (max-width: 380px) {
+  .hdr-in { gap: 8px; }
+  .hdr-acoes { gap: 6px; }
+  .hdr-unidade { max-width: 112px; padding: 8px 9px; font-size: 12px; }
+  .marca-nome { font-size: 21px; }
+  .marca-sub { font-size: 7.5px; }
+  .marca-sub::before, .marca-sub::after { display: none; }
+}
