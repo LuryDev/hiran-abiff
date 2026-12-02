@@ -21,8 +21,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-  <link rel="preload" as="image" href="img/pizza-prato.webp" imagesrcset="img/pizza-prato-sm.webp 560w, img/pizza-prato.webp 900w" imagesizes="(min-width: 1024px) 560px, 86vw" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%88%D8%B3%D9%87%D9%84%D8%A7%D9%8B&display=swap">
+  <link rel="preload" as="image" href="img/forno-lenha.webp" imagesrcset="img/forno-lenha-sm.webp 640w, img/forno-lenha.webp 1600w" imagesizes="(min-width: 1024px) 42vw, 92vw" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css?v=12">
   <script>document.documentElement.classList.add("js-on")</script>
   <!-- JSON-LD (Restaurant por unidade) é gerado em js/app.js a partir do objeto CONFIG -->
 </head>
@@ -71,6 +72,7 @@
       <div class="wrap hero-grid">
         <div class="hero-texto">
           <p class="selo" id="selo" hidden></p>
+          <p class="ahlan" lang="ar" dir="rtl" title="Seja bem-vindo">أهلاً وسهلاً</p>
           <h1 id="hero-titulo">Pizzaria e esfiharia em Praia Grande</h1>
           <p class="hero-sub">Unidades no Flórida e no Canto do Forte, só para entrega e retirada. Escolha a sua, monte o pedido no cardápio e ele vai pronto para o WhatsApp da cozinha.</p>
           <div class="hero-btns">
@@ -79,10 +81,10 @@
           </div>
           <p class="hero-nota" id="hero-badge" hidden></p>
         </div>
-        <!-- FOTO ILUSTRATIVA (banco gratuito). Trocar por foto real da Hiran Abiff: img/pizza-prato.webp -->
+        <!-- FOTO ILUSTRATIVA (banco gratuito). Trocar por foto real da Hiran Abiff: img/forno-lenha.webp -->
         <div class="hero-visual">
-          <div class="hero-prato">
-            <img src="img/pizza-prato.webp" srcset="img/pizza-prato-sm.webp 560w, img/pizza-prato.webp 900w" sizes="(min-width: 1024px) 560px, 86vw" alt="Pizza de mussarela e manjericão servida no prato, vista de cima" width="900" height="900" fetchpriority="high" decoding="async">
+          <div class="arco arco-hero">
+            <img src="img/forno-lenha.webp" srcset="img/forno-lenha-sm.webp 640w, img/forno-lenha.webp 1600w" sizes="(min-width: 1024px) 42vw, 92vw" alt="Pizza com queijo derretido assando no forno a lenha" width="1600" height="1067" fetchpriority="high" decoding="async">
           </div>
         </div>
       </div>
@@ -94,12 +96,13 @@
         </div>
       </div>
     </section>
+    <div class="friso" aria-hidden="true"></div>
 
     <!-- ============ PEDIDO DIRETO ============ -->
     <section class="direto" id="direto" aria-labelledby="direto-titulo">
       <div class="wrap direto-grid">
         <!-- FOTO ILUSTRATIVA: trocar por foto real (img/forno-chef.webp) -->
-        <div class="direto-foto" data-reveal>
+        <div class="direto-foto arco" data-reveal>
           <img src="img/forno-chef.webp" srcset="img/forno-chef-sm.webp 640w, img/forno-chef.webp 1000w" sizes="(min-width: 1024px) 560px, 100vw" alt="Pizza entrando no forno a lenha com a pá" loading="lazy" decoding="async" width="1000" height="667">
         </div>
         <div class="direto-texto" data-reveal>
@@ -136,6 +139,7 @@
         </div>
       </div>
     </section>
+    <div class="friso" aria-hidden="true"></div>
 
     <!-- ============ COMO PEDIR ============ -->
     <section class="como" id="como-pedir" aria-labelledby="como-titulo">
@@ -170,7 +174,7 @@
           <a class="link-seta" href="#" data-ig target="_blank" rel="noopener">Mais fotos no<span data-ig-handle>@hiranabiffpizzaria</span></a>
         </div>
         <div class="mosaico">
-          <figure class="m1" data-reveal><img src="img/forno-lenha.webp" srcset="img/forno-lenha-sm.webp 640w, img/forno-lenha.webp 1600w" sizes="(min-width: 1024px) 45vw, (min-width: 600px) 50vw, 100vw" alt="Pizza com queijo derretido assando no forno a lenha" loading="lazy" decoding="async" width="1600" height="1067"></figure>
+          <figure class="m1" data-reveal><img src="img/pizza-prato.webp" srcset="img/pizza-prato-sm.webp 560w, img/pizza-prato.webp 900w" sizes="(min-width: 1024px) 45vw, (min-width: 600px) 50vw, 100vw" alt="Pizza de mussarela e manjericão servida no prato, vista de cima" loading="lazy" decoding="async" width="900" height="900"></figure>
           <figure class="m2" data-reveal><img src="img/massa.webp" srcset="img/massa-xs.webp 400w, img/massa-sm.webp 640w, img/massa.webp 1000w" sizes="(min-width: 1024px) 28vw, (min-width: 600px) 25vw, 50vw" alt="Mãos segurando uma bola de massa de pizza" loading="lazy" decoding="async" width="1000" height="667"></figure>
           <figure class="m3" data-reveal><img src="img/esfiha-aberta.webp" srcset="img/esfiha-aberta-xs.webp 400w, img/esfiha-aberta-sm.webp 640w, img/esfiha-aberta.webp 1000w" sizes="(min-width: 1024px) 14vw, (min-width: 600px) 25vw, 50vw" alt="Esfiha aberta de carne com limão e salsinha" loading="lazy" decoding="async" width="1000" height="667"></figure>
           <figure class="m4" data-reveal><img src="img/pizza-calabresa.webp" srcset="img/pizza-calabresa-sm.webp 640w, img/pizza-calabresa.webp 900w" sizes="(min-width: 1024px) 28vw, (min-width: 600px) 50vw, 50vw" alt="Pizza de calabresa com azeitonas" loading="lazy" decoding="async" width="900" height="600"></figure>
@@ -179,6 +183,7 @@
         </div>
       </div>
     </section>
+    <div class="friso" aria-hidden="true"></div>
 
     <!-- ============ UNIDADES ============ -->
     <section class="unidades" id="unidades" aria-labelledby="unidades-titulo">

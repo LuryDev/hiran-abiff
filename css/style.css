@@ -581,3 +581,96 @@ body { background: var(--fundo); }
 .un-mapa iframe { filter: brightness(.85) contrast(1.05); }
 .hero-prato img, .direto-foto img, .mosaico img, .menu-foto img { filter: saturate(1.05); }
 .menu-tabs [role="tab"][aria-selected="true"] { color: var(--preto); background: none; }
+
+/* ===== Estética libanesa + tela cheia ===== */
+:root {
+  --wrap: 1640px;
+  --pad: clamp(20px, 4.5vw, 80px);
+  --latao: #c9a24a;          /* dourado latão (bandejas, lamparinas) */
+  --latao-suave: #6f5a2c;
+  --estrela: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 4.4 5.3-.4-.4 5.3 4.4 3.1-4.4 3.1.4 5.3-5.3-.4L12 22.5l-3.1-4.4-5.3.4.4-5.3L-.4 12l4.4-3.1-.4-5.3 5.3.4z' fill='black'/%3E%3C/svg%3E");
+}
+
+/* saudação em árabe */
+.ahlan { font: 700 clamp(26px, 2.6vw, 38px)/1.2 'Amiri', 'Noto Naskh Arabic', serif; color: var(--latao); margin-bottom: 10px; }
+
+/* friso com estrela de oito pontas */
+.friso {
+  height: 30px;
+  border-top: 1px solid var(--latao-suave);
+  border-bottom: 1px solid var(--latao-suave);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='%23c9a24a' stroke-width='1.1' stroke-linejoin='round'%3E%3Cpath d='M14 5l9 9-9 9-9-9z'/%3E%3Cpath d='M7.6 7.6h12.8v12.8H7.6z'/%3E%3Ccircle cx='14' cy='14' r='2'/%3E%3Cpath d='M42 9.5l4.5 4.5-4.5 4.5-4.5-4.5z'/%3E%3Cpath d='M23 14h14.5M46.5 14H56M0 14h5' stroke-opacity='.55'/%3E%3C/g%3E%3C/svg%3E") repeat-x center / 56px 28px,
+    var(--fundo);
+  opacity: .9;
+}
+
+/* arco (porta/janela libanesa) com contorno duplo em latão */
+.arco { position: relative; overflow: hidden; border-radius: 9999px 9999px 4px 4px; box-shadow: 0 0 0 8px var(--fundo), 0 0 0 9px var(--latao); background: var(--creme); }
+.arco img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0 !important; }
+
+/* títulos de seção com estrela em latão */
+.cab-linha h2, .como-cab h2, .av-card h2, .passos h2 { display: flex; align-items: center; gap: 14px; }
+.cab-linha h2::before, .como-cab h2::before, .av-card h2::before {
+  content: ''; width: .6em; height: .6em; flex: none; background: var(--latao);
+  -webkit-mask: var(--estrela) center / contain no-repeat; mask: var(--estrela) center / contain no-repeat;
+}
+
+/* hero ocupando a tela */
+.hero { padding-top: clamp(28px, 4vw, 56px); background: var(--fundo); }
+.hero-grid { min-height: calc(100svh - 160px); }
+h1 { font-size: clamp(44px, 6.2vw, 112px); line-height: .98; max-width: 10em; }
+.hero-sub { font-size: clamp(16px, 1.25vw, 20px); max-width: 36em; }
+.hero-visual { width: 100%; max-width: none; display: flex; justify-content: center; }
+.arco-hero { width: min(100%, 560px); aspect-ratio: 4 / 5; animation: aparece .9s var(--ease) .1s both; }
+.seletor { background: var(--branco); border-color: var(--latao-suave); }
+
+/* pedido direto: foto em arco */
+.direto { background: var(--creme); }
+.direto-foto.arco { aspect-ratio: 4 / 5; max-width: 520px; width: 100%; margin: 0 auto; }
+.direto-foto.arco img { aspect-ratio: auto; }
+.direto-texto h2 { font-size: clamp(32px, 3.6vw, 58px); }
+.direto-texto p:not(.eyebrow) { font-size: clamp(16px, 1.2vw, 19px); max-width: 32em; }
+
+/* cardápio: foto da categoria em arco */
+.menu-foto { border-radius: 9999px 9999px 4px 4px !important; box-shadow: 0 0 0 6px var(--fundo), 0 0 0 7px var(--latao); }
+.mi-preco { color: var(--amarelo); }
+.mi-dots { border-bottom-color: var(--latao-suave); }
+
+/* galeria de ponta a ponta */
+.galeria .wrap { max-width: none; }
+.galeria .mosaico { gap: 6px; }
+.mosaico figure { border-radius: 2px; }
+
+/* unidades: mapa sob um arco */
+.unidade { border-color: var(--latao-suave); }
+.un-mapa { margin: 18px 18px 0; border: 1px solid var(--latao); border-radius: 9999px 9999px 4px 4px; overflow: hidden; height: 300px; }
+.unidade .tag-nova { background: var(--tomate); color: var(--tinta-botao); }
+
+/* avaliações e rodapé */
+.av-card { border: 1px solid var(--latao-suave); }
+.av-num { color: var(--amarelo); }
+.rodape { border-top: 0; }
+
+@media (min-width: 1024px) {
+  .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(40px, 5vw, 120px); }
+  .arco-hero { width: min(100%, 62svh, 640px); }
+  .direto-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(48px, 6vw, 140px); }
+  .direto-foto.arco { max-width: 560px; }
+  .menu-layout { grid-template-columns: minmax(0, 1fr) 380px; gap: clamp(40px, 4vw, 96px); }
+  .menu-panel.has-foto { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 3vw, 64px); }
+  .mosaico { grid-auto-rows: clamp(200px, 17vw, 320px); }
+  .lista-unidades { gap: clamp(24px, 3vw, 56px); }
+  .un-mapa { height: 360px; margin: 24px 24px 0; }
+}
+@media (max-width: 1023px) {
+  .hero-visual { margin-top: 48px; width: calc(100% - var(--pad) * 2); margin-inline: auto; }
+  .arco-hero { width: min(100%, 420px); }
+}
+@media (max-width: 599px) {
+  .un-mapa { height: 220px; margin: 14px 14px 0; }
+  .friso { height: 24px; background-size: 44px 22px, auto; }
+}
+.ahlan { text-align: left; }
+.galeria .mosaico { margin-inline: calc(var(--pad) * -1); }
+@media (max-width: 767px) { .unit-card[aria-pressed="true"] .uc-cta { color: var(--laranja); } }
